@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - UniClass</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 UniClass 🎓</h1>
+            <p>Student Dashboard</p>
+            <div class="nav-bar">
+                <div class="nav-links">
+                    <span id="studentName"></span>
+                </div>
+                <div>
+                    <button onclick="toggleDarkMode()" class="btn btn-sm">🌓 Dark Mode</button>
+                    <button onclick="logoutUser()" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div id="notificationArea"></div>
+            
+            <div class="dashboard">
+                <aside class="sidebar">
+                    <h3>My Enrolled Courses</h3>
+                    <div id="enrolledCourses" class="courses-list">
+                        <!-- Enrolled courses will be loaded here -->
+                    </div>
+                </aside>
+                
+                <div class="main-content">
+                    <h2>Class Updates</h2>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="filterCourse">Filter by Course:</label>
+                            <select id="filterCourse">
+                                <option value="all">All Courses</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filterDate">Filter by Date:</label>
+                            <input type="date" id="filterDate">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filterStatus">Filter by Status:</label>
+                            <select id="filterStatus">
+                                <option value="all">All Status</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="cancelled">Cancelled</option>
+                                <option value="rescheduled">Rescheduled</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="updatesList" class="updates-list">
+                        <!-- Updates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

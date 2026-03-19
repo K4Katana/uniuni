@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard - UniClass</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 UniClass 🎓</h1>
+            <p>Lecturer Dashboard</p>
+            <div class="nav-bar">
+                <div class="nav-links">
+                    <span id="lecturerName"></span>
+                </div>
+                <div>
+                    <button onclick="toggleDarkMode()" class="btn btn-sm">🌓 Dark Mode</button>
+                    <button onclick="logoutUser()" class="btn btn-danger btn-sm">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="dashboard">
+                <aside class="sidebar">
+                    <h3>My Courses</h3>
+                    <div id="courseList" class="courses-list">
+                        <!-- Courses will be loaded here -->
+                    </div>
+                    
+                    <button onclick="resetAllData()" class="btn btn-danger btn-sm mt-20">Reset Demo Data</button>
+                </aside>
+                
+                <div class="main-content">
+                    <h2>Create Class Update</h2>
+                    <form id="classUpdateForm">
+                        <div class="form-group">
+                            <label for="courseSelect">Select Course</label>
+                            <select id="courseSelect" required>
+                                <option value="">Choose a course</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" required>
+                                <option value="confirmed">✅ Confirmed</option>
+                                <option value="cancelled">❌ Cancelled</option>
+                                <option value="rescheduled">🔄 Rescheduled</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message (Optional)</label>
+                            <textarea id="message" placeholder="Add additional information..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Post Update</button>
+                    </form>
+                    
+                    <h3 class="mt-20">Recent Updates</h3>
+                    <div id="recentUpdates" class="updates-list">
+                        <!-- Recent updates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/lecturer.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>
